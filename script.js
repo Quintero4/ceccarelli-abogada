@@ -88,3 +88,107 @@
   hideIfBroken(document.querySelector('.photo-frame img'), 'opacity', '0');
 
 })();
+ /* Tarjetitaa*/
+
+/* ==========================================================
+   PESTAÑA FLOTANTE · TARJETA DE VISITA
+   ========================================================== */
+
+(function () {
+    'use strict';
+
+    const widget = document.getElementById('ccVisitWidget');
+    const toggle = document.getElementById('ccVisitToggle');
+    const panel = document.getElementById('ccVisitPanel');
+    const close = document.getElementById('ccVisitClose');
+
+    if (!widget || !toggle || !panel || !close) return;
+
+    const hoverAvailable = window.matchMedia(
+        '(hover: hover) and (pointer: fine)'
+    );
+
+    let pinned = false;
+
+    function setOpen(open) {
+
+        if (!open && panel.contains(document.activeElement)) {
+            toggle.focus();
+        }
+
+        widget.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        panel.inert = !open;
+
+    }
+
+    // Abrir al pasar el ratón.
+
+    widget.addEventListener('mouseenter', function () {
+        if (hoverAvailable.matches) {
+            setOpen(true);
+        }
+    });
+
+    // Cerrar al retirar el ratón, salvo apertura por clic.
+
+    widget.addEventListener('mouseleave', function () {
+        if (
+            hoverAvailable.matches &&
+            !pinned &&
+            !panel.contains(document.activeElement)
+        ) {
+            setOpen(false);
+        }
+    });
+
+    // Abrir o cerrar mediante clic.
+
+    toggle.addEventListener('click', function () {
+        pinned = !pinned;
+        setOpen(pinned);
+    });
+
+    // Cerrar mediante la X.
+
+    close.addEventListener('click', function () {
+        pinned = false;
+        setOpen(false);
+        toggle.focus();
+    });
+
+    // Cerrar al pulsar fuera de la tarjeta.
+
+    document.addEventListener('click', function (event) {
+        if (!widget.contains(event.target)) {
+            pinned = false;
+            setOpen(false);
+        }
+    });
+
+    // Cerrar con la tecla Escape.
+
+    document.addEventListener('keydown', function (event) {
+        if (
+            event.key === 'Escape' &&
+            widget.classList.contains('is-open')
+        ) {
+            pinned = false;
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+
+    // Cerrar cuando el teclado abandona el componente.
+
+    widget.addEventListener('focusout', function (event) {
+        if (
+            !pinned &&
+            !widget.contains(event.relatedTarget) &&
+            !widget.matches(':hover')
+        ) {
+            setOpen(false);
+        }
+    });
+
+})();
