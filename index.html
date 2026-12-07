@@ -676,6 +676,71 @@ Frente: título. Reverso: texto explicativo (editable).
   <button type="button" id="closeLegal">Cerrar</button>
 </dialog>
 
-  <script src="script.js" defer></script>
+<!-- PESTAÑA FLOTANTE · TARJETA DE VISITA -->
+<div class="cc-visit-widget" id="ccVisitWidget">
+
+    <div class="cc-visit-panel"
+         id="ccVisitPanel"
+         inert>
+
+        <button class="cc-visit-close"
+                id="ccVisitClose"
+                type="button"
+                aria-label="Cerrar tarjeta">
+            &times;
+        </button>
+
+        <img class="cc-visit-logo"
+             src="images/logo-balanza.png"
+             alt="">
+
+        <h2>Cristina Ceccarelli</h2>
+
+        <span class="cc-visit-role">ABOGADA</span>
+
+        <div class="cc-visit-divider"></div>
+
+        <img class="cc-visit-qr"
+             src="images/qr-tarjeta.png"
+             alt="Código QR de la tarjeta de visita"
+             width="180"
+             height="180">
+
+        <p>Escanea el código QR para acceder a mi tarjeta digital.</p>
+
+        <a class="cc-visit-link" href="/tarjetas.html">
+            Ver tarjeta digital ↗
+        </a>
+
+    </div>
+
+    <button class="cc-visit-toggle"
+            id="ccVisitToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="ccVisitPanel">
+
+        <svg width="22" height="22"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <circle cx="8" cy="10" r="2"/>
+            <path d="M5 16v-1a3 3 0 0 1 6 0v1"/>
+            <path d="M14 9h4M14 13h4"/>
+
+        </svg>
+
+        <span>Tarjeta de visita</span>
+        <span class="cc-visit-arrow">⌃</span>
+
+    </button>
+
+</div>
+
+<script src="script.js" defer></script>
 </body>
 </html>
