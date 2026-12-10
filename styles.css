@@ -876,3 +876,171 @@ dialog button:hover { background: var(--gold); color: #0D0D0D; }
     }
 
 }
+
+/* Reseñas de Google */
+#resenas[hidden],
+#resenas [hidden] {
+  display: none !important;
+}
+
+#resenas .reviews-intro,
+#resenas .reviews-source {
+  text-align: center;
+}
+
+#resenas .reviews-intro {
+  margin: 0 0 1.75rem;
+  color: var(--text-soft);
+}
+
+#resenas .reviews-list {
+  --review-gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--review-gap);
+  list-style: none;
+  padding: .3rem;
+  margin: 0;
+}
+
+#resenas .review-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 1.7rem);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+
+#resenas .review-stars {
+  color: var(--gold-dark);
+  font-size: 1.35rem;
+  letter-spacing: .15em;
+  line-height: 1;
+}
+
+#resenas blockquote {
+  margin: 1rem 0;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+#resenas .review-author {
+  margin: auto 0 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+}
+
+#resenas .review-author a,
+#resenas .reviews-source a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+#resenas .reviews-source {
+  margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+#resenas .reviews-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+#resenas .reviews-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+#resenas :focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+#resenas .reviews-controls button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+#resenas .reviews-position {
+  min-width: 7rem;
+  color: var(--text-soft);
+  font-size: .85rem;
+  text-align: center;
+}
+
+#resenas[data-effect="carrusel"] .reviews-list {
+  --visible-reviews: 3;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--gold) var(--bg);
+  padding-block-end: .8rem;
+}
+
+#resenas[data-effect="carrusel"] .review-card {
+  flex: 0 0 calc((100% - var(--review-gap) * (var(--visible-reviews) - 1)) / var(--visible-reviews));
+  scroll-snap-align: start;
+  scroll-margin-inline-start: .3rem;
+}
+
+#resenas[data-effect="fundido"] .reviews-list {
+  display: block;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+#resenas[data-effect="fundido"] .review-card {
+  text-align: center;
+  animation: review-fade .32s ease-out both;
+}
+
+#resenas[data-effect="entrada"] .review-card.review-enter {
+  animation: review-rise .44s ease-out both;
+}
+
+@keyframes review-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes review-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 860px) {
+  #resenas[data-effect="carrusel"] .reviews-list {
+    --visible-reviews: 2;
+  }
+}
+
+@media (max-width: 590px) {
+  #resenas[data-effect="carrusel"] .reviews-list {
+    --visible-reviews: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #resenas .reviews-list .review-card,
+  #resenas[data-effect="entrada"] .review-card.review-enter,
+  #resenas[data-effect="fundido"] .review-card {
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
