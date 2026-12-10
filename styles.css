@@ -1053,3 +1053,18 @@ dialog button:hover { background: var(--gold); color: #0D0D0D; }
     white-space: nowrap;
   }
 }
+#resenas .review-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  white-space: pre-wrap;
+}
+
+#resenas .review-read-more {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
