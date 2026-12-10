@@ -1044,3 +1044,12 @@ dialog button:hover { background: var(--gold); color: #0D0D0D; }
     scroll-behavior: auto;
   }
 }
+@media (min-width: 821px) and (max-width: 1050px) {
+  .nav-list {
+    gap: clamp(.85rem, 2vw, 1.5rem);
+  }
+
+  .nav-list a {
+    white-space: nowrap;
+  }
+}
