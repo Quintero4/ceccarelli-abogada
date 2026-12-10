@@ -192,3 +192,128 @@
     });
 
 })();
+/* Reseñas de Google. Introduce solo opiniones contrastadas con la ficha. */
+(() => {
+  const section = document.getElementById('resenas');
+  if (!section) return;
+
+  const reviews = [
+    // { rating: 5, author: 'Nombre en Google', text: 'Extracto fiel',
+    //   url: 'https://www.google.com/maps/…' },
+  ];
+
+  const selected = reviews
+    .filter(review =>
+      review.rating === 5 && review.author?.trim() && review.text?.trim()
+    )
+    .slice(0, 5);
+
+  if (!selected.length) return;
+
+  const list = section.querySelector('.reviews-list');
+  const controls = section.querySelector('.reviews-controls');
+  const prev = controls.querySelector('[data-review-prev]');
+  const next = controls.querySelector('[data-review-next]');
+  const position = controls.querySelector('.reviews-position');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const cards = selected.map(review => {
+    const card = document.createElement('li');
+    card.className = 'review-card';
+
+    const stars = document.createElement('span');
+    stars.className = 'review-stars';
+    stars.setAttribute('role', 'img');
+    stars.setAttribute('aria-label', '5 de 5 estrellas');
+    stars.textContent = '★★★★★';
+
+    const quote = document.createElement('blockquote');
+    quote.textContent = review.text;
+
+    const author = document.createElement('p');
+    author.className = 'review-author';
+
+    if (review.url?.startsWith('https://')) {
+      const link = document.createElement('a');
+      link.href = review.url;
+      link.textContent = review.author;
+      author.append(link);
+    } else {
+      author.textContent = review.author;
+    }
+
+    card.append(stars, quote, author);
+    return card;
+  });
+
+  list.append(...cards);
+  section.hidden = false;
+
+  if (section.dataset.effect === 'entrada') {
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('review-enter');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: .12 });
+
+      cards.forEach(card => observer.observe(card));
+    }
+    return;
+  }
+
+  if (cards.length < 2) return;
+
+  controls.hidden = false;
+  let index = 0;
+
+  if (section.dataset.effect === 'fundido') {
+    const show = target => {
+      index = target;
+      cards.forEach((card, i) => { card.hidden = i !== index; });
+      prev.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+      position.textContent = `${index + 1} de ${cards.length}`;
+    };
+
+    prev.addEventListener('click', () => show(index - 1));
+    next.addEventListener('click', () => show(index + 1));
+    show(0);
+    return;
+  }
+
+  const step = () => cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+
+  const updateControls = () => {
+    const end = list.scrollWidth - list.clientWidth;
+    if (!step()) return;
+    controls.hidden = end <= 1;
+    index = Math.round(list.scrollLeft / step());
+    prev.disabled = list.scrollLeft <= 1;
+    next.disabled = end - list.scrollLeft <= 1;
+
+    const last = Math.min(
+      cards.length,
+      index + Number(getComputedStyle(list).getPropertyValue('--visible-reviews'))
+    );
+    const value = index + 1 === last
+      ? `${last} de ${cards.length}`
+      : `${index + 1}–${last} de ${cards.length}`;
+    if (position.textContent !== value) position.textContent = value;
+  };
+
+  const move = direction => {
+    list.scrollTo({
+      left: (index + direction) * step(),
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    });
+  };
+
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  list.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
+})();
