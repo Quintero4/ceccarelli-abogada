@@ -197,10 +197,38 @@
   const section = document.getElementById('resenas');
   if (!section) return;
 
-  const reviews = [
-    // { rating: 5, author: 'Nombre en Google', text: 'Extracto fiel',
-    //   url: 'https://www.google.com/maps/…' },
-  ];
+const reviews = [
+  {
+    rating: 5,
+    author: 'María Eugenia Gallardo',
+    text: 'Resumen: Cristina llevó su reclamación por gastos hipotecarios. Durante el proceso la mantuvo informada, respondió a sus dudas con paciencia y le transmitió tranquilidad.',
+    url: 'https://share.google/VdnAoo8l0imn49pOY',
+  },
+  {
+    rating: 5,
+    author: 'Gloria Ines Becerra Ortega',
+    text: 'Resumen: Se sintió escuchada y acompañada durante la tramitación de su residencia. Destaca la paciencia de Cristina y su atención a cada detalle.',
+    url: 'https://share.google/FcgtxnX0lP7bgiRP8',
+  },
+  {
+    rating: 5,
+    author: 'Carmen Cantillo M.',
+    text: 'Resumen: Valora la estrategia con la que Cristina afrontó su proceso civil, la cercanía durante el caso y la ayuda para resolver sus dudas.',
+    url: 'https://share.google/oNC6FQssKTR3in0eI',
+  },
+  {
+    rating: 5,
+    author: 'Mayte Machuca',
+    text: 'Resumen: Cristina estudió su caso detenidamente, la asesoró y la mantuvo informada en cada paso. Destaca su honestidad y la seguridad que le transmitió en una etapa difícil.',
+    url: 'https://share.google/hWBSazEJO2iOHtJcm',
+  },
+  {
+    rating: 5,
+    author: 'Maider',
+    text: 'Resumen: En la primera consulta, Cristina le explicó qué opciones tenía y qué podía esperar en cada paso. Eso le ayudó a decidir con más claridad y tranquilidad.',
+    url: 'https://share.google/RYIaYGrylD4X5fHOQ',
+  },
+];
 
   const selected = reviews
     .filter(review =>
