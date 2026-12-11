@@ -42,11 +42,11 @@
     },
   ];
 
-  const selected = reviews
-    .filter(review =>
-      review.rating === 5 && review.author?.trim() && review.text?.trim()
-    )
-    .slice(0, 5);
+const selected = reviews
+  .filter(review =>
+    review.rating === 5 && review.author?.trim() && review.text?.trim()
+  )
+  .slice(0, 10);
 
   if (!selected.length) return;
 
