@@ -4,43 +4,80 @@
   if (!section) return;
 
   // Si pegas el texto completo de una reseña, quita su campo isExcerpt.
-  const reviews = [
-    {
-      rating: 5,
-      author: 'María Eugenia Gallardo',
-      text: 'Ha llevado mi reclamación por los gastos de la hipoteca y, aunque ha sido un proceso largo, siempre ha estado pendiente, informándome…',
-      isExcerpt: true,
-      url: 'https://share.google/VdnAoo8l0imn49pOY',
-    },
-    {
-      rating: 5,
-      author: 'Gloria Ines Becerra Ortega',
-      text: 'Desde el primer momento me brindó un trato cercano, amable y muy humano. Me sentí acompañada, escuchada y tranquila…',
-      isExcerpt: true,
-      url: 'https://share.google/FcgtxnX0lP7bgiRP8',
-    },
-    {
-      rating: 5,
-      author: 'Carmen Cantillo M.',
-      text: 'Cristina me ha llevado un proceso civil y estoy muy contenta con todo. Su acompañamiento y resolución de dudas…',
-      isExcerpt: true,
-      url: 'https://share.google/oNC6FQssKTR3in0eI',
-    },
-    {
-      rating: 5,
-      author: 'Mayte Machuca',
-      text: 'Estudió mi caso detenidamente dándome siempre los mejores consejos y manteniéndome informada a cada paso que daba.',
-      isExcerpt: true,
-      url: 'https://share.google/hWBSazEJO2iOHtJcm',
-    },
-    {
-      rating: 5,
-      author: 'Maider',
-      text: 'Tuvimos la primera consulta la semana pasada, me explicó que opciones tenía y que podía esperar en cada paso.',
-      isExcerpt: true,
-      url: 'https://share.google/RYIaYGrylD4X5fHOQ',
-    },
-  ];
+ const googleListingUrl = section.querySelector('.reviews-source a')?.href;
+
+const reviews = [
+  {
+    rating: 5,
+    author: 'María Eugenia Gallardo',
+    text: 'Ha llevado mi reclamación por los gastos de la hipoteca y, aunque ha sido un proceso largo, siempre ha estado pendiente, informándome…',
+    isExcerpt: true,
+    url: 'https://share.google/VdnAoo8l0imn49pOY',
+  },
+  {
+    rating: 5,
+    author: 'Gloria Ines Becerra Ortega',
+    text: 'Desde el primer momento me brindó un trato cercano, amable y muy humano. Me sentí acompañada, escuchada y tranquila…',
+    isExcerpt: true,
+    url: 'https://share.google/FcgtxnX0lP7bgiRP8',
+  },
+  {
+    rating: 5,
+    author: 'Carmen Cantillo M.',
+    text: 'Cristina me ha llevado un proceso civil y estoy muy contenta con todo. Su acompañamiento y resolución de dudas…',
+    isExcerpt: true,
+    url: 'https://share.google/oNC6FQssKTR3in0eI',
+  },
+  {
+    rating: 5,
+    author: 'Mayte Machuca',
+    text: 'Estudió mi caso detenidamente dándome siempre los mejores consejos y manteniéndome informada a cada paso que daba.',
+    isExcerpt: true,
+    url: 'https://share.google/hWBSazEJO2iOHtJcm',
+  },
+  {
+    rating: 5,
+    author: 'Maider',
+    text: 'Tuvimos la primera consulta la semana pasada, me explicó que opciones tenía y que podía esperar en cada paso.',
+    isExcerpt: true,
+    url: 'https://share.google/RYIaYGrylD4X5fHOQ',
+  },
+  {
+    rating: 5,
+    author: 'Angelica Zeledon',
+    text: 'Excelente abogada, ella me ha llevado  los trámites de extranjería mío y de mis familiares y todos muy contento…',
+    isExcerpt: true,
+    url: googleListingUrl,
+  },
+ {
+  rating: 5,
+  author: 'Fernando Quintero',
+  text: 'He tenido un problema con una herencia y me ha ayudado tanto contra la otra parte como con nosotros.',
+  isExcerpt: true,
+  url: googleListingUrl,
+},
+  {
+    rating: 5,
+    author: 'Loreto Aguayo López',
+    text: 'A pesar de la dificultad del caso, he tenido mucha suerte de contar con Cristina, que ha sido una profesional excelente.',
+    isExcerpt: true,
+    url: googleListingUrl,
+  },
+  {
+    rating: 5,
+    author: 'Raquel De la torre',
+    text: 'Ha demostrado ser una gran profesional, muy resolutiva, seria y eficaz con mi caso, cumpliendo con todo lo esperado a nivel técnico y legal.',
+    isExcerpt: true,
+    url: googleListingUrl,
+  },
+  {
+    rating: 5,
+    author: 'rocio pino ortega',
+    text: 'te escucha y se toma el tiempo necesario para explicarte cada detalle con claridad, sin prisas y haciendo que entiendas todo perfectamente.',
+    isExcerpt: true,
+    url: googleListingUrl,
+  },
+];
 
 const selected = reviews
   .filter(review =>
