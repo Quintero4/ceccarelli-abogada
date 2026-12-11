@@ -1,3 +1,68 @@
+/* Tarjeta de visita flotante */
+(() => {
+  const widget = document.getElementById('ccVisitWidget');
+  const toggle = document.getElementById('ccVisitToggle');
+  const panel = document.getElementById('ccVisitPanel');
+  const close = document.getElementById('ccVisitClose');
+
+  if (!widget || !toggle || !panel || !close) return;
+
+  let pinned = false;
+
+  function setOpen(open) {
+    if (!open && panel.contains(document.activeElement)) {
+      toggle.focus();
+    }
+
+    widget.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+  }
+
+  widget.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') setOpen(true);
+  });
+
+  widget.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !pinned &&
+        !panel.contains(document.activeElement)) {
+      setOpen(false);
+    }
+  });
+
+  toggle.addEventListener('click', () => {
+    pinned = !pinned;
+    setOpen(pinned);
+  });
+
+  close.addEventListener('click', () => {
+    pinned = false;
+    setOpen(false);
+    toggle.focus();
+  });
+
+  document.addEventListener('click', event => {
+    if (!widget.contains(event.target) && widget.classList.contains('is-open')) {
+      pinned = false;
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && widget.classList.contains('is-open')) {
+      pinned = false;
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  widget.addEventListener('focusout', event => {
+    if (!pinned && !widget.contains(event.relatedTarget) && !widget.matches(':hover')) {
+      setOpen(false);
+    }
+  });
+})();
+
 /* Reseñas de Google */
 (() => {
   const section = document.getElementById('resenas');
